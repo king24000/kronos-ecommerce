@@ -1,0 +1,98 @@
+// CHRÔNO — Premium Watches E-Commerce Schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// NOTE: SQLite doesn't support enums, so we use String with app-level validation.
+
+model User {
+  id           String   @id @default(cuid())
+  name         String?
+  email        String   @unique
+  passwordHash String
+  role         String   @default("USER") // "USER" | "ADMIN"
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders Order[]
+}
+
+model Brand {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  logoUrl     String?
+  country     String?
+  description String?
+  createdAt   DateTime @default(now())
+
+  products Product[]
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  products Product[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String
+  price       Float
+  compareAt   Float?   // original/strikethrough price
+  images      String   // JSON-encoded array of image URLs
+  specs       String?  // JSON-encoded object of specs
+  stock       Int      @default(10)
+  rating      Float    @default(4.5)
+  reviewCount Int      @default(0)
+  featured    Boolean  @default(false)
+  brandId     String
+  categoryId  String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  brand     Brand     @relation(fields: [brandId], references: [id])
+  category  Category  @relation(fields: [categoryId], references: [id])
+  orderItem OrderItem[]
+}
+
+model Order {
+  id              String   @id @default(cuid())
+  userId          String
+  total           Float
+  status          String   @default("PENDING") // PENDING | PAID | SHIPPED | DELIVERED | CANCELLED
+  shippingName    String
+  shippingEmail   String
+  shippingAddress String
+  shippingCity    String
+  shippingZip     String
+  shippingCountry String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user  User        @relation(fields: [userId], references: [id])
+  items OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  name      String  // snapshot of product name at order time
+  image     String? // snapshot of product image
+  price     Float   // snapshot of price
+  quantity  Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+}

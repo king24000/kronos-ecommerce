@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme — warm white & gold luxury */
+    --background: 40 33% 98%;
+    --foreground: 20 14% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 12%;
+
+    --primary: 38 35% 38%;            /* deep warm gold/bronze */
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 30 8% 92%;
+    --secondary-foreground: 20 14% 18%;
+
+    --muted: 30 8% 92%;
+    --muted-foreground: 20 5% 45%;
+
+    --accent: 38 62% 50%;             /* bright gold accent */
+    --accent-foreground: 40 33% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 8% 88%;
+    --input: 30 8% 88%;
+    --ring: 38 62% 50%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark theme — charcoal & gold */
+    --background: 20 14% 8%;
+    --foreground: 40 30% 95%;
+
+    --card: 20 12% 11%;
+    --card-foreground: 40 30% 95%;
+
+    --primary: 38 45% 55%;
+    --primary-foreground: 20 14% 8%;
+
+    --secondary: 20 8% 16%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 20 8% 16%;
+    --muted-foreground: 30 5% 60%;
+
+    --accent: 38 62% 55%;
+    --accent-foreground: 20 14% 8%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 20 8% 20%;
+    --input: 20 8% 20%;
+    --ring: 38 62% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.4);
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.6);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: hsl(var(--background) / 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, hsl(38 70% 55%), hsl(38 50% 38%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Hide scrollbar for filter chips */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
